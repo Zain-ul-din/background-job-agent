@@ -41,6 +41,8 @@ export async function startSources() {
 
   if (sources.includes("whatsapp")) {
     console.log("Starting WhatsApp source...");
-    startWhatsAppSource();
+    startWhatsAppSource().catch((err) => {
+      console.error("[wa] source failed:", err);
+    });
   }
 }
