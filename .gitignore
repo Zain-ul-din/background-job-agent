@@ -11,3 +11,6 @@
 
 # Job sources configuration
 sources.json
+
+# Resume attached to application emails
+/resume
