@@ -5,6 +5,7 @@ import { oAuthSessionsTable } from "../lib/db/schema";
 import { eq } from "drizzle-orm";
 import { google } from "googleapis";
 import { googleOAuth } from "../lib/auth/google-oauth";
+import { notifyGmailConnected } from "../lib/auth/gmail-connection";
 
 const googleAuthRoute = Router();
 
@@ -103,6 +104,7 @@ googleAuthRoute.get("/callback", async (req, res) => {
         set: values,
       });
 
+    notifyGmailConnected();
     res.send("Google account connected successfully");
   } catch (err) {
     console.error("OAuth token exchange failed", err);

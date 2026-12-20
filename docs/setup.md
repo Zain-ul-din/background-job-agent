@@ -156,6 +156,16 @@ curl -X POST http://localhost:3010/process \
 
 `post` is required. `id` is optional: it identifies the run, so re-submitting the same `id` won't start a second run. If you leave it out, one is generated. The response includes it: `{"success": true, "id": "unique-job-id"}`.
 
+### Chrome Extension
+
+Send a job post from any web page:
+
+1. Open `chrome://extensions` and turn on **Developer mode**
+2. Click **Load unpacked** and pick the `extension/` folder
+3. Select the text of a job post, right-click, and choose **Send to background agent**
+
+The app must be running. The extension posts to `http://localhost:3010`; for another port, change it in `extension/background.js` and `extension/manifest.json`.
+
 ### View Application Status
 
 The agent tracks all applications in the database. You can use the MCP server to query:

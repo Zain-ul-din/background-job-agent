@@ -1,6 +1,7 @@
 services:
   inngest:
     image: inngest/inngest:v1.49.0
+    restart: unless-stopped
     command:
       [
         "inngest",

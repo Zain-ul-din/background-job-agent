@@ -1,4 +1,5 @@
 import { createTransport, type SendMailOptions } from "nodemailer";
+import { exitIfLoginExpired } from "../auth/gmail-connection";
 import { createGmailClient } from "./gmail-client";
 import { toHtml } from "./utils";
 
@@ -29,13 +30,18 @@ export async function sendEmail(options: SendEmailOptions) {
 
   const raw = mime.message.toString("base64url");
 
-  const response = await gmail.users.messages.send({
-    userId: "me",
-    requestBody: {
-      raw,
-      threadId: options.threadId,
-    },
-  });
+  try {
+    const response = await gmail.users.messages.send({
+      userId: "me",
+      requestBody: {
+        raw,
+        threadId: options.threadId,
+      },
+    });
 
-  return response.data;
+    return response.data;
+  } catch (err) {
+    exitIfLoginExpired(err);
+    throw err;
+  }
 }

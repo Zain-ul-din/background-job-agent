@@ -4,8 +4,8 @@
   "description": "Watches job sources, classifies postings with AI, and applies by emailing recruiters through Gmail.",
   "private": true,
   "scripts": {
-    "dev": "docker-compose up -d && vite-node ./src/index.ts",
-    "docker:stop": "docker-compose down",
+    "dev": "docker compose up -d && vite-node ./src/index.ts",
+    "docker:stop": "docker compose down",
     "mcp": "vite-node ./scripts/outreach-handoffs-mcp.ts",
     "test": "vitest run",
     "test:watch": "vitest"
@@ -34,7 +34,7 @@
     "@libsql/client": "^0.18.0",
     "@modelcontextprotocol/server": "^2.4.0",
     "@toon-format/toon": "^4.4.0",
-    "@whiskeysockets/baileys": "7.0.0-rc14",
+    "@whiskeysockets/baileys": "7.1.1",
     "ai": "^7.0.153",
     "ai-gateway-provider": "^4.0.2",
     "dotenv": "^18.0.9",

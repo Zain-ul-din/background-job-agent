@@ -41,7 +41,7 @@ Copy `.env.example` → `.env`:
 - **Google:** `GOOGLE_USER`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `BASE_URL` (default `http://localhost:3010`).
 - **DB:** `DB_FILE_NAME=file:local.db`
 - **Inngest:** `INNGEST_EVENT_KEY`, `INNGEST_SIGNING_KEY` (dev values are fine), optional `INNGEST_DEV=true`.
-- **Optional:** `PORT` (default `3010`).
+- **Optional:** `PORT` (default `3010`), `RESUME_PATH` (file attached to every application email, relative to the project root, e.g. `resume/My_Resume.pdf`).
 
 Google Developer Console walkthrough:
 
@@ -54,6 +54,8 @@ Google Developer Console walkthrough:
 5. On the OAuth consent screen, add your email as a **test user** (unverified apps)
 6. Put Client ID / Secret in `.env`, then open `http://localhost:3010/auth/google` to authorize.
    Tokens are stored in `oauth_sessions` and refreshed by [src/lib/auth/index.ts](src/lib/auth/index.ts).
+   If the login is missing or expired, startup prints the sign-in link and holds job sources until you connect;
+   if it expires while running, the app exits ([src/lib/auth/gmail-connection.ts](src/lib/auth/gmail-connection.ts)).
 
 ### 3. Run it
 
@@ -101,6 +103,7 @@ tools: `get-handoffs`, `get-run`, `get-handoffs-by-run`, `get-handoffs-by-ids`, 
 At the end, ask the user to set up job post sources. A few examples:
 
 - **WhatsApp:** connect with Baileys and pick up posts from **only job channels**, make sure to skip other messages.
+- **Chrome extension** ([extension](extension)): load it unpacked, select a job post, right-click → "Send to background agent".
 - **LinkedIn / job boards / GitHub Jobs:** POST them to `/process` (manual or scraper).
 
 ## Running the app
