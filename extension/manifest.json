@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Background Job Agent",
+  "version": "1.0.0",
+  "description": "Send a selected job post to your background job agent from the right-click menu.",
+  "icons": { "128": "icon.png" },
+  "permissions": ["activeTab", "contextMenus", "notifications", "scripting"],
+  "host_permissions": ["http://localhost:3010/*"],
+  "background": { "service_worker": "background.js" }
+}
